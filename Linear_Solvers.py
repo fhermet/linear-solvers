@@ -33,7 +33,10 @@ st.markdown(
     "system that arises in CFD solvers (pressure correction, diffusion, etc.).\n\n"
     "Each solver starts from $x_0 = 0$ and iterates until the relative residual "
     "$\\|r_k\\| / \\|r_0\\|$ drops below the tolerance. The plot shows how fast each method "
-    "converges — fewer iterations = faster solver."
+    "converges — fewer iterations = faster solver.\n\n"
+    "**Test problems** use the *method of manufactured solutions*: we pick a known exact "
+    "solution $u(x,y)$, compute the corresponding source term $f = -\\nabla^2 u$, and "
+    "check that the solver recovers $u$. This lets us measure the error precisely."
 )
 
 # ---------------------------------------------------------------------------

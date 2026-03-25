@@ -80,6 +80,29 @@ PROBLEM_LABELS = {
     "exponential": "Exponential (non-homogeneous BC)",
 }
 
+PROBLEM_INFO = {
+    "sin-sin": {
+        "exact": r"$u(x,y) = \sin(\pi x)\sin(\pi y)$",
+        "source": r"$f(x,y) = 2\pi^2 \sin(\pi x)\sin(\pi y)$",
+        "note": "Single frequency — CG converges in very few iterations because the RHS excites only one eigenmode of the matrix.",
+    },
+    "polynomial": {
+        "exact": r"$u(x,y) = x^2 y^2 (1-x)^2 (1-y)^2$",
+        "source": r"$f$ derived analytically (polynomial of degree 4)",
+        "note": "Broad spectral content — all eigenmodes are active. More realistic iteration counts for CG.",
+    },
+    "two-modes": {
+        "exact": r"$u(x,y) = \sin(\pi x)\sin(\pi y) + \frac{1}{2}\sin(2\pi x)\sin(2\pi y)$",
+        "source": r"Sum of two Laplacian terms",
+        "note": "Two frequencies — tests multi-frequency resolution.",
+    },
+    "exponential": {
+        "exact": r"$u(x,y) = e^{xy}$",
+        "source": r"$f(x,y) = (x^2 + y^2) e^{xy}$",
+        "note": "Non-zero boundary conditions ($u \\neq 0$ on ∂Ω). Tests that the assembly correctly folds BC into the RHS.",
+    },
+}
+
 
 # ---------------------------------------------------------------------------
 # Selector widgets
@@ -146,13 +169,20 @@ def solver_selector_single(key_prefix: str) -> tuple[str, dict]:
 
 
 def problem_selector(key_prefix: str) -> str:
-    """Problem selector dropdown. Returns problem key."""
-    return st.selectbox(
+    """Problem selector dropdown with description. Returns problem key."""
+    name = st.selectbox(
         "Test problem",
         list(PROBLEM_LABELS.keys()),
         format_func=lambda x: PROBLEM_LABELS[x],
         key=f"{key_prefix}_problem",
     )
+    info = PROBLEM_INFO[name]
+    st.markdown(
+        f"**Exact solution:** {info['exact']}  \n"
+        f"**Source term:** {info['source']}  \n"
+        f"*{info['note']}*"
+    )
+    return name
 
 
 def mesh_selector(key_prefix: str) -> int:
