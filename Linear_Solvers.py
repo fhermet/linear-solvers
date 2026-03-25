@@ -27,9 +27,13 @@ st.set_page_config(page_title="Linear Solvers", layout="wide")
 st.title("Iterative Linear Solvers — 2D Poisson Equation")
 
 st.markdown(
-    "Compare iterative methods for solving $-\\nabla^2 u = f$ on the unit square "
-    "with Dirichlet boundary conditions. The 5-point finite difference stencil "
-    "yields a sparse SPD system $Ax = b$."
+    "This app compares iterative methods for solving a large sparse linear system $Ax = b$. "
+    "The system comes from discretizing the 2D Poisson equation $-\\nabla^2 u = f$ on a "
+    "uniform grid using the 5-point finite difference stencil. This is the typical linear "
+    "system that arises in CFD solvers (pressure correction, diffusion, etc.).\n\n"
+    "Each solver starts from $x_0 = 0$ and iterates until the relative residual "
+    "$\\|r_k\\| / \\|r_0\\|$ drops below the tolerance. The plot shows how fast each method "
+    "converges — fewer iterations = faster solver."
 )
 
 # ---------------------------------------------------------------------------
