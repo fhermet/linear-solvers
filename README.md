@@ -52,3 +52,21 @@ result = run_solver(config, solver)
 errors = compute_errors(result)
 print(f"L2 error: {errors['L2']:.2e}, iterations: {result.history.n_iterations}")
 ```
+
+## Theoretical documentation
+
+Detailed mathematical documentation is in the [`docs/`](docs/) folder:
+
+1. [The 2D Poisson equation](docs/01_poisson_equation.md)
+2. [Stationary iterative methods](docs/02_stationary_methods.md)
+3. [Krylov subspace methods](docs/03_krylov_methods.md)
+4. [Multigrid methods](docs/04_multigrid.md)
+5. [Test cases](docs/05_test_cases.md)
+6. [Bibliography](docs/bibliography.md)
+
+## References
+
+1. Y. Saad, *Iterative Methods for Sparse Linear Systems*, 2nd Edition, SIAM, 2003.
+2. W. L. Briggs, V. E. Henson, S. F. McCormick, *A Multigrid Tutorial*, 2nd Edition, SIAM, 2000.
+3. L. N. Trefethen, D. Bau, *Numerical Linear Algebra*, SIAM, 1997.
+4. R. J. LeVeque, *Finite Difference Methods for ODEs and PDEs*, SIAM, 2007.
